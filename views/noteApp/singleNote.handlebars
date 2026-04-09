@@ -1,0 +1,16 @@
+<div class="single-page">
+    <div class="single-card">
+        <div class="single-top">
+            <span class="note-id">{{payload.noteId}}</span>
+            <span class="status {{payload.status}}">{{payload.status}}</span>
+        </div>
+        <h2>{{payload.noteName}}</h2>
+        <p class="note-desc">{{payload.description}}</p>
+        <div class="single-actions">
+            <a href="/api/allNotes" class="btn btn-view">← Back</a>
+            <a href="/api/edit/{{payload._id}}" class="btn btn-edit">✏️ Edit</a>
+            <a href="/api/delete/{{payload._id}}" class="btn btn-delete"
+               onclick="return confirm('Delete this note?')">🗑 Delete</a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,32 @@
+<div class="notes-page">
+    <div class="notes-header">
+        <h1>📋 My Notes</h1>
+        <a href="/api/addNote" class="btn-primary">+ Add Note</a>
+    </div>
+
+    <div class="notes-grid">
+        {{#each payload}}
+        <div class="note-card hover-card">
+            <div class="note-top">
+                <span class="note-id">{{noteId}}</span>
+                <span class="status {{status}}">{{status}}</span>
+            </div>
+            <h3>{{noteName}}</h3>
+            <p class="note-desc">{{description}}</p>
+            <div class="card-actions">
+                <a href="/api/{{_id}}" class="btn btn-view">👁 View</a>
+                <a href="/api/edit/{{_id}}" class="btn btn-edit">✏️ Edit</a>
+                <a href="/api/delete/{{_id}}" class="btn btn-delete"
+                   onclick="return confirm('Delete this note?')">🗑 Delete</a>
+            </div>
+        </div>
+        {{else}}
+        <div class="empty-state">
+            <div class="empty-icon">🗒️</div>
+            <h3>No notes yet</h3>
+            <p>Start capturing your thoughts!</p>
+            <a href="/api/addNote" class="btn-primary">Create First Note</a>
+        </div>
+        {{/each}}
+    </div>
+</div>

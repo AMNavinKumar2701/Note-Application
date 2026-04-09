@@ -1,0 +1,31 @@
+<div class="auth-page">
+    <div class="auth-card">
+        <div class="auth-logo">🔐</div>
+        <h2>Verify Your Email</h2>
+        <p class="auth-sub">Enter the 6-digit OTP sent to <strong>{{email}}</strong></p>
+
+        {{#if error}}
+        <div class="alert alert-error">{{error}}</div>
+        {{/if}}
+
+        {{#if devOtp}}
+        <div class="alert alert-info">
+            <strong>Dev Mode OTP:</strong> {{devOtp}}
+            <br><small>In production, this is sent via email.</small>
+        </div>
+        {{/if}}
+
+        <form action="/auth/verify-otp" method="POST" class="auth-form">
+            <input type="hidden" name="email" value="{{email}}">
+            <div class="form-group">
+                <label>OTP Code</label>
+                <input type="text" name="otp" placeholder="Enter 6-digit OTP"
+                       maxlength="6" pattern="[0-9]{6}" required autofocus
+                       style="letter-spacing:8px; font-size:22px; text-align:center;">
+            </div>
+            <button type="submit" class="auth-btn">Verify OTP →</button>
+        </form>
+
+        <p class="auth-switch">Wrong email? <a href="/auth/register">Register again</a></p>
+    </div>
+</div>

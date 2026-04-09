@@ -1,0 +1,38 @@
+<div class="form-page">
+    <div class="form-card">
+        <div class="form-header">
+            <span class="form-icon">📝</span>
+            <h2>Add New Note</h2>
+        </div>
+
+        {{#if error}}
+        <div class="alert alert-error">{{error}}</div>
+        {{/if}}
+
+        <form action="/api/addNote" method="POST" class="note-form">
+            <div class="form-group">
+                <label>Note ID</label>
+                <input type="text" name="noteId" placeholder="e.g. NOTE-001" required>
+            </div>
+            <div class="form-group">
+                <label>Note Name</label>
+                <input type="text" name="noteName" placeholder="Enter note title" required>
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea name="description" placeholder="Write your note content here..." required></textarea>
+            </div>
+            <div class="form-group">
+                <label>Status</label>
+                <select name="status">
+                    <option value="active">🟢 Active</option>
+                    <option value="inactive">🔴 Inactive</option>
+                </select>
+            </div>
+            <div class="form-actions">
+                <a href="/api/allNotes" class="btn-outline">Cancel</a>
+                <button type="submit" class="btn-primary">Save Note</button>
+            </div>
+        </form>
+    </div>
+</div>
